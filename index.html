@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEARTS IN BETWEEN — Visual Novel BL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- =====================================================
+         TELA INICIAL (TITLE SCREEN)
+         ===================================================== -->
+    <section id="title-screen" class="screen active">
+      <div class="title-bg">
+        <div class="title-trio">
+          <div class="trio-card card-left">
+            <img src="assets/characters/rafael_default_cutout.png" alt="Rafael Montenegro" />
+          </div>
+          <div class="trio-card card-center">
+            <img src="assets/characters/henrique_default_cutout.png" alt="Henrique Seidel" />
+          </div>
+          <div class="trio-card card-right">
+            <img src="assets/characters/caio_default_cutout.png" alt="Caio Takahashi" />
+          </div>
+        </div>
+        <div class="title-gradient-overlay"></div>
+        <div class="ambient-particles"></div>
+      </div>
+
+      <div class="title-content">
+        <div class="title-badge">Visual Novel • Shounen-ai • Romance &amp; Drama</div>
+        <h1 class="game-logo">HEARTS IN <span>BETWEEN</span></h1>
+        <p class="title-subtitle">
+          Uma nova cidade, três olhares impossíveis de decifrar e um coração que aprende devagar onde quer ficar.
+        </p>
+
+        <div class="mc-name-box">
+          <label for="mc-name-input">Nome do Protagonista</label>
+          <input id="mc-name-input" type="text" maxlength="20" value="Lucas" placeholder="Seu nome..." />
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-new-game" class="btn-primary">Começar Nova História</button>
+          <button id="btn-continue" class="btn-secondary hidden">Continuar Progresso</button>
+          <div class="title-sub-actions">
+            <button id="btn-open-load-title" class="btn-ghost">Carregar Jogo</button>
+            <button id="btn-open-gallery-title" class="btn-ghost">Galeria de Ilustrações</button>
+            <button id="btn-open-profiles-title" class="btn-ghost">Personagens</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TELA PRINCIPAL DE JOGO (VISUAL NOVEL STAGE)
+         ===================================================== -->
+    <section id="game-screen" class="screen">
+      <!-- Fundo atmosférico -->
+      <div id="scene-bg" class="scene-bg"></div>
+      <div id="mood-layer" class="mood-layer"></div>
+
+      <!-- Camada de CG em tela cheia quando ativa -->
+      <div id="cg-stage" class="cg-stage hidden"></div>
+
+      <!-- Palco de Retratos Webtoon -->
+      <div id="character-stage" class="character-stage"></div>
+
+      <!-- Banner de transição de Capítulo -->
+      <div id="chapter-banner" class="chapter-banner hidden">
+        <div class="banner-inner">
+          <span class="banner-kicker" id="banner-kicker">CAPÍTULO 1</span>
+          <h2 id="banner-title">Primeiros Encontros</h2>
+          <p id="banner-sub"></p>
+        </div>
+      </div>
+
+      <!-- HUD Superior Discreto -->
+      <header class="top-hud">
+        <div class="hud-left">
+          <span class="hud-pill" id="hud-chapter-pill">Capítulo 1</span>
+          <span class="hud-event" id="hud-event-title">Evento 1 — Um encontro inesperado</span>
+        </div>
+        <div class="hud-right">
+          <button id="btn-phone" class="hud-btn" title="Celular Interativo">
+            📱 <span class="hud-btn-label">Celular</span>
+            <span id="phone-badge" class="badge hidden">0</span>
+          </button>
+          <button id="btn-dossier" class="hud-btn" title="Relacionamentos e Perfis">
+            ♡ <span class="hud-btn-label">Laços</span>
+          </button>
+          <button id="btn-gallery" class="hud-btn" title="Galeria de Ilustrações">
+            🖼️ <span class="hud-btn-label">Galeria</span>
+          </button>
+          <button id="btn-save-load" class="hud-btn" title="Salvar e Carregar">
+            💾 <span class="hud-btn-label">Salvar</span>
+          </button>
+          <button id="btn-audio" class="hud-btn" title="Música Ambiente">🔇</button>
+          <button id="btn-home" class="hud-btn" title="Voltar ao Menu">⌂</button>
+        </div>
+      </header>
+
+      <!-- Escolhas Narrativas -->
+      <div id="choices-container" class="choices-container hidden"></div>
+
+      <!-- Caixa de Diálogo Webtoon -->
+      <div id="dialogue-wrapper" class="dialogue-wrapper">
+        <div id="mc-mini-avatar" class="mc-mini-avatar hidden">
+          <img src="assets/characters/lucas_protagonist_cutout.png" alt="Protagonista" />
+        </div>
+        <div id="dialogue-box" class="dialogue-box">
+          <div class="dialogue-header">
+            <span id="speaker-name" class="speaker-name">Narrador</span>
+            <div class="dialogue-tools">
+              <button id="btn-history" class="mini-tool-btn">Histórico</button>
+              <button id="btn-auto" class="mini-tool-btn">Auto</button>
+            </div>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div id="advance-hint" class="advance-hint">Clique ou pressione Espaço para continuar ▾</div>
+        </div>
+      </div>
+
+      <!-- Tela de Resumo do Final -->
+      <div id="ending-overlay" class="ending-overlay hidden">
+        <div class="ending-card">
+          <div class="ending-badge" id="ending-type-badge">FINAL</div>
+          <h2 id="ending-title">Título do Final</h2>
+          <p id="ending-summary"></p>
+          <div id="ending-stats-grid" class="ending-stats-grid"></div>
+          <div class="ending-actions">
+            <button id="btn-ending-gallery" class="btn-secondary">Abrir Galeria de Ilustrações</button>
+            <button id="btn-ending-restart" class="btn-primary">Jogar Novamente (Nova Rota)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODAIS INTERATIVOS (CELULAR, LAÇOS, PRESENTES, GALERIA, SAVE/LOAD)
+         ===================================================== -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <!-- Modal Celular Interativo -->
+      <div id="modal-phone" class="modal-panel phone-shell hidden">
+        <div class="phone-notch">
+          <span>02:14</span>
+          <span class="phone-speaker-bar"></span>
+          <span>5G • 94%</span>
+        </div>
+        <div class="phone-header">
+          <h3>Celular de <span id="phone-owner-name">Lucas</span></h3>
+          <button class="modal-close" data-close="modal-phone">✕</button>
+        </div>
+        <div class="phone-tabs">
+          <button class="phone-tab active" data-tab="chats">Mensagens</button>
+          <button class="phone-tab" data-tab="contacts">Contatos</button>
+          <button class="phone-tab" data-tab="notes">Notas</button>
+        </div>
+        <div id="phone-body" class="phone-body"></div>
+      </div>
+
+      <!-- Modal Laços & Perfis -->
+      <div id="modal-dossier" class="modal-panel wide-modal hidden">
+        <div class="modal-header">
+          <div>
+            <h2>Laços &amp; Perfis dos Personagens</h2>
+            <p class="modal-sub">Afinidade, Confiança, Intimidade e Interesse Romântico evoluem conforme suas escolhas.</p>
+          </div>
+          <button class="modal-close" data-close="modal-dossier">✕</button>
+        </div>
+        <div id="dossier-body" class="dossier-body"></div>
+      </div>
+
+      <!-- Modal Galeria de Ilustrações -->
+      <div id="modal-gallery" class="modal-panel wide-modal hidden">
+        <div class="modal-header">
+          <div>
+            <h2>Galeria de Ilustrações Especiais</h2>
+            <p class="modal-sub" id="gallery-count-sub">0 de 7 cenas desbloqueadas</p>
+          </div>
+          <button class="modal-close" data-close="modal-gallery">✕</button>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <div id="gallery-viewer" class="gallery-viewer hidden">
+          <button id="btn-close-cg-view" class="btn-secondary small-btn">← Voltar à Galeria</button>
+          <div id="gallery-viewer-stage" class="gallery-viewer-stage"></div>
+          <div class="gallery-viewer-meta">
+            <h3 id="viewer-cg-title"></h3>
+            <span id="viewer-cg-sub"></span>
+            <p id="viewer-cg-caption"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Sistema de Presentes -->
+      <div id="modal-gifts" class="modal-panel wide-modal hidden">
+        <div class="modal-header">
+          <div>
+            <h2 id="gift-modal-title">Escolher um Presente Especial</h2>
+            <p class="modal-sub">Lembre-se do que ele gosta e detesta antes de entregar algo.</p>
+          </div>
+          <button id="btn-skip-gift" class="btn-ghost small-btn">Entregar apenas palavras</button>
+        </div>
+        <div id="gift-grid" class="gift-grid"></div>
+      </div>
+
+      <!-- Modal Salvar / Carregar -->
+      <div id="modal-saves" class="modal-panel wide-modal hidden">
+        <div class="modal-header">
+          <div>
+            <h2>Salvar e Carregar Progresso</h2>
+            <p class="modal-sub">Guarde pontos decisivos para explorar todas as rotas e finais.</p>
+          </div>
+          <button class="modal-close" data-close="modal-saves">✕</button>
+        </div>
+        <div id="saves-list" class="saves-list"></div>
+      </div>
+
+      <!-- Modal Histórico de Diálogos -->
+      <div id="modal-history" class="modal-panel wide-modal hidden">
+        <div class="modal-header">
+          <div>
+            <h2>Histórico da Cena</h2>
+            <p class="modal-sub">Últimas falas e decisões deste percurso.</p>
+          </div>
+          <button class="modal-close" data-close="modal-history">✕</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+
+    <!-- Toast de Notificação (ex: Nova mensagem / CG desbloqueada) -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- Scripts do Jogo (ordem garante funcionamento direto sem servidor de build) -->
+  <script src="data/characters.js"></script>
+  <script src="data/gifts.js"></script>
+  <script src="data/phone.js"></script>
+  <script src="data/gallery.js"></script>
+  <script src="data/chapters/ch1.js"></script>
+  <script src="data/chapters/ch2.js"></script>
+  <script src="data/chapters/ch3.js"></script>
+  <script src="engine/state.js"></script>
+  <script src="engine/audio.js"></script>
+  <script src="engine/art.js"></script>
+  <script src="engine/app.js"></script>
+</body>
+</html>
